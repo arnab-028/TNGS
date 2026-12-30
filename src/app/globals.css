@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="noir"] {
+  --bg: #080808;
+  --bg-elevated: #111111;
+  --bg-subtle: #181818;
+  --fg: #f4f1ea;
+  --fg-muted: #9a968e;
+  --border: rgba(244, 241, 234, 0.14);
+  --border-strong: rgba(244, 241, 234, 0.36);
+  --accent: #f4f1ea;
+  --accent-fg: #080808;
+  --accent-soft: rgba(244, 241, 234, 0.1);
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 9999px;
+  --logo-filter: invert(1);
+  --grid-opacity: 0.04;
+}
+
+[data-theme="editorial"] {
+  --bg: #f3eee5;
+  --bg-elevated: #fbf8f3;
+  --bg-subtle: #e7dfd2;
+  --fg: #191512;
+  --fg-muted: #6c6258;
+  --border: rgba(25, 21, 18, 0.14);
+  --border-strong: rgba(25, 21, 18, 0.34);
+  --accent: #b85535;
+  --accent-fg: #fbf8f3;
+  --accent-soft: rgba(184, 85, 53, 0.1);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius-card: 2px;
+  --radius-btn: 2px;
+  --radius-pill: 9999px;
+  --logo-filter: none;
+  --grid-opacity: 0.025;
+}
+
+[data-theme="cyber"] {
+  --bg: #070c0e;
+  --bg-elevated: #0d1518;
+  --bg-subtle: #121e22;
+  --fg: #e6f4f1;
+  --fg-muted: #7f9a96;
+  --border: rgba(198, 255, 62, 0.16);
+  --border-strong: rgba(198, 255, 62, 0.55);
+  --accent: #c6ff3e;
+  --accent-fg: #070c0e;
+  --accent-soft: rgba(198, 255, 62, 0.1);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 4px;
+  --radius-btn: 4px;
+  --radius-pill: 4px;
+  --logo-filter: invert(1);
+  --grid-opacity: 0.07;
+}
+
+[data-theme="studio"] {
+  --bg: #ffffff;
+  --bg-elevated: #f6f7f9;
+  --bg-subtle: #eceff4;
+  --fg: #0f1115;
+  --fg-muted: #5d6472;
+  --border: rgba(15, 17, 21, 0.1);
+  --border-strong: rgba(29, 78, 216, 0.45);
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 9999px;
+  --radius-pill: 9999px;
+  --logo-filter: none;
+  --grid-opacity: 0.02;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tngs-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  transition: border-color 0.3s ease, background-color 0.45s ease,
+    border-radius 0.45s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tngs-card:hover {
+  border-color: var(--border-strong);
+}
+
+.tngs-btn-primary {
+  border-radius: var(--radius-btn);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease, border-radius 0.45s ease;
+}
+
+.tngs-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.tngs-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.tngs-btn-outline {
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  background: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-radius 0.45s ease, transform 0.25s ease;
+}
+
+.tngs-btn-outline:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.tngs-logo-mark {
+  filter: var(--logo-filter);
+  mix-blend-mode: multiply;
+  transition: filter 0.4s ease;
+}
+
+[data-theme="noir"] .tngs-logo-mark,
+[data-theme="cyber"] .tngs-logo-mark {
+  mix-blend-mode: screen;
+}
+
+/* Subtle architectural grid background */
+.tngs-grid-bg {
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: var(--grid-opacity);
+}
+
+/* Hide scrollbars cleanly where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle film grain overlay */
+.tngs-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* Infinite marquee animation */
+@keyframes tngs-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: tngs-marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: tngs-marquee 32s linear infinite reverse;
+}
