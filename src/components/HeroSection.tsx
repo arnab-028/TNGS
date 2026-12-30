@@ -91,7 +91,7 @@ export function HeroSection() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[calc(100svh-104px)] w-full overflow-hidden border-b border-[var(--border)] bg-[#080808] text-[#F4F1EA]"
+      className="relative min-h-[calc(100svh-104px)] lg:h-[calc(100svh-100px)] lg:min-h-[620px] w-full overflow-hidden border-b border-[var(--border)] bg-[#080808] text-[#F4F1EA]"
     >
       {/* Background Parallax Image */}
       <motion.div style={{ y: imageY }} className="absolute inset-0">
@@ -115,7 +115,7 @@ export function HeroSection() {
       {/* Main Content */}
       <motion.div
         style={{ y: textY, opacity: opacityFade }}
-        className="relative z-10 mx-auto flex min-h-[calc(100svh-104px)] max-w-[1440px] flex-col justify-between px-4 sm:px-8 py-8 sm:py-12"
+        className="relative z-10 mx-auto flex min-h-[calc(100svh-104px)] lg:h-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 pt-6 sm:pt-8 pb-24 lg:pb-8"
       >
         {/* Top Metadata Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -134,7 +134,7 @@ export function HeroSection() {
         </div>
 
         {/* Center / Bottom Hero Headline */}
-        <div className="my-auto pt-16 sm:pt-20 pb-10">
+        <div className="my-auto pt-8 sm:pt-10 pb-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -142,9 +142,9 @@ export function HeroSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45 }}
-              className="max-w-4xl space-y-6"
+              className="max-w-4xl space-y-5"
             >
-              <h1 className="font-display text-[clamp(2.8rem,8.4vw,7.4rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-white">
+              <h1 className="font-display text-[clamp(2.5rem,6.8vw,6.2rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white">
                 {slide.headline.map((line, i) => (
                   <span key={line} className="block overflow-hidden">
                     <motion.span

@@ -32,10 +32,10 @@ export function ProductCard({ product, index = 0, compact = false }: ProductCard
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.5,
-        delay: Math.min(index * 0.06, 0.24),
+        duration: 0.45,
+        delay: Math.min(index * 0.05, 0.2),
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseEnter={() => setHovered(true)}
@@ -90,7 +90,7 @@ export function ProductCard({ product, index = 0, compact = false }: ProductCard
               className={`flex h-8 w-8 items-center justify-center border backdrop-blur-md transition-all ${
                 wishlisted
                   ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
-                  : "border-white/25 bg-black/45 text-white hover:bg-black/75"
+                  : "border-white/40 bg-black/60 text-white hover:bg-black/85"
               }`}
               style={{ borderRadius: "var(--radius-pill)" }}
             >
